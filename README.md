@@ -8,15 +8,15 @@
   <a href="https://github.com/Tensionix/office-ocr-ai/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/Tensionix/office-ocr-ai?style=flat-square&color=5fd08a&logo=apache&logoColor=white&cacheSeconds=3600"></a>
 </p>
 
-**Version 2.1.0** · 2026-12-16 · 455.3 MB
+**Version 2.1.0** · 2026-12-16 · 74.6 MB
 
-- [Direct download](https://dl.audion.dev/office-ocr-ai/2.1.0/Audion_Office_OCR_AI_v2.1.0_Full.zip) — unmetered, no rate limits
+- [Direct download](https://dl.audion.dev/office-ocr-ai/2.1.0/Audion_Office_OCR_AI_v2.1.0.zip) — unmetered, no rate limits
 - [Project page](https://audion.dev/downloads/office-ocr-ai) — every version and how to install
 - [GitHub release](https://github.com/Tensionix/office-ocr-ai/releases/tag/v2.1.0)
 
 <p align="center"><img src="docs/screenshot.png" alt="The program window" width="560"></p>
 
-`SHA-256: adcdda2690de6033741d194eacf61860fe3a2355a194c5e5d84e9d3e8d97cc09`
+`SHA-256: 9b894291efc7eaa50f25a37917fc93d47110d22de6fc9ee7acd5ad11e1e77e25`
 
 ---
 
