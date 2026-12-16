@@ -2,12 +2,17 @@
 
 **Contents**
 
+- [2.1.0 · 2026-12-16](#210--2026-12-16)
 - [2026-10-15 - 2.0.0: a native window and a console command](#2026-10-15---200-a-native-window-and-a-console-command)
 - [2026-07-19 - Resilient bootstrap downloads](#2026-07-19---resilient-bootstrap-downloads)
 - [2026-07-17 - Canonical Workbench and shared CLI/GUI services](#2026-07-17---canonical-workbench-and-shared-cligui-services)
 - [2026-07-15 - Provider-neutral DocumentModel and office exports](#2026-07-15---provider-neutral-documentmodel-and-office-exports)
 - [2026-07-06 - DEV Markdown PDF and GUI polish](#2026-07-06---dev-markdown-pdf-and-gui-polish)
 - [2026-07-01 - OCR Brick integration and UI cleanup](#2026-07-01---ocr-brick-integration-and-ui-cleanup)
+
+## 2.1.0 · 2026-12-16
+
+Added Terra, Luna, Sol and Astra, cost estimates and usage logs, and Dev Manager Vision for local OCR, comparisons and numeric checks. Two test snapshots now cover usage reports and unknown cost.
 
 ## 2026-10-15 - 2.0.0: a native window and a console command
 

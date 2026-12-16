@@ -18,7 +18,7 @@ from collections import Counter
 from dataclasses import asdict
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from . import cleanconfig, preprocess
 from .cache import Cache
@@ -28,7 +28,7 @@ from .engines.tesseract import TesseractAdapter
 
 # Engines that load a heavy framework once -> host in the warm layout service.
 HEAVY_ENGINES = {"surya"}
-VISION_ENGINES = {"xai", "gemini", "chatgpt"}
+VISION_ENGINES = {"xai", "gemini", "chatgpt", "dev_manager"}
 
 
 @dataclass
@@ -39,6 +39,7 @@ class JobRequest:
     engine_params: dict[str, Any]    # e.g. {"lang": "rus", "psm": 6}
     output: str = "text"             # "text" (words) | "structured" (layout regions)
     asset_dir: str = ""               # optional DocumentModel pages directory
+    on_usage: Callable[[int, dict, bool], None] | None = None
 
 
 class PipelineController:
@@ -103,11 +104,15 @@ class PipelineController:
                     cache.l2_put(clean_png, cache_engine, eparams_canon, hit)
                 if assets:
                     hit["assets"] = assets
+                if req.on_usage:
+                    req.on_usage(idx, {}, True)
                 results.append(hit)
                 continue
 
             d = self._process(adapter, clean_png, req, idx, structured)
             d["page"] = idx
+            if req.on_usage:
+                req.on_usage(idx, dict(getattr(adapter, "last_usage", {}) or {}), False)
             cache.l2_put(clean_png, cache_engine, eparams_canon, d)
             if assets:
                 d["assets"] = assets

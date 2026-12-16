@@ -239,3 +239,9 @@ Source/Ps/obj/
 # Generated documents: rebuilt by Audion Build PDF Render, shipped in archives.
 Docs/PDF/
 docs/PDF/
+
+# Local provider credentials and account identifiers
+/config/api_key_*.txt
+/config/yandex_folder.txt
+/config/yandex_key_id.txt
+/config/yandex_key.txt

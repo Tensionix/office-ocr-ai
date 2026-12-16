@@ -63,6 +63,9 @@ def build_adapter(name: str, manifest: dict[str, Any], project_root: Path,
             if not isinstance(creds, str):
                 raise ValueError("xai 'creds' must be a config/*.txt path")
             return XAIAdapter(project_root / creds)
+        if name == "dev_manager":
+            from .dev_manager import DevManagerVisionAdapter
+            return DevManagerVisionAdapter()
         if name == "chatgpt":
             from .vision_llm import OpenAIVisionAdapter
             return OpenAIVisionAdapter()

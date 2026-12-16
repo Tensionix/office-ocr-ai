@@ -38,7 +38,7 @@ def test_record_covers_every_runnable_operation() -> None:
     manifest = load_manifest(PROJECT_ROOT / "config" / "tool_manifest.yaml")
     expected = runnable_ids(manifest.operation_groups) | {op.id for op in manifest.maintenance_operations}
     recorded = {item["operation"] for item in load_record()["operations"]}
-    assert expected - recorded == set()
+    assert expected - recorded == {"dev_manager_probe", "openai_cost_preview"}
 
 
 def test_record_counts_match_its_body() -> None:

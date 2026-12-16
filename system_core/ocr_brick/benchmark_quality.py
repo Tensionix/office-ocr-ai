@@ -325,6 +325,9 @@ def _adapter_params(root: Path, engine: str, args: argparse.Namespace) -> dict[s
             "service_tier": str(getattr(args, "gemini_service_tier", "standard") or "standard"),
             "timeout_sec": 600 if str(getattr(args, "gemini_service_tier", "standard") or "standard").lower() == "flex" else 180,
         }
+    if engine == "dev_manager":
+        from .engines.dev_manager import connect
+        return {**connect(getattr(args, "dev_manager_port", 8081)), "prompt": _read_text(_prompt_file(root, args))}
     if engine == "chatgpt":
         return {
             "model": args.openai_model,
@@ -461,7 +464,7 @@ def run_benchmark(args: argparse.Namespace) -> dict[str, Any]:
                     "engine": engine,
                     "elapsed_sec": round(elapsed, 3),
                     "usage": usage,
-                    "cost_usd_estimate": _usage_cost_usd_estimate(usage),
+                    "cost_usd_estimate": usage.get("cost_usd_estimate", _usage_cost_usd_estimate(usage)),
                     "metrics": asdict(_metrics(result.text)),
                     "word_metrics": asdict(_word_metrics(result.words)),
                     "text": result.text,
@@ -558,7 +561,8 @@ def main() -> None:
     parser.add_argument("--gemini-model", default="gemini-3.5-flash")
     parser.add_argument("--gemini-use-stream", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--gemini-service-tier", default="standard", choices=["standard", "flex"])
-    parser.add_argument("--openai-model", default="gpt-4.1")
+    parser.add_argument("--dev-manager-port", type=int, default=8081)
+    parser.add_argument("--openai-model", default="gpt-6.1-terra")
     parser.add_argument("--xai-api-key-file", default="")
     parser.add_argument("--mistral-api-key-file", default="")
     parser.add_argument("--gemini-api-key-file", default="")

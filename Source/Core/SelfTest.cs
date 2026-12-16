@@ -171,9 +171,10 @@ public static class SelfTest
             return;
         }
         string Ids(Page page) => string.Join(",", page.Choices.Select(choice => choice.Id));
-        report.Check("engines: LOCAL OCR switches Tesseract and Surya, API OCR the five providers",
-            Ids(local) == "tesseract,surya" && Ids(api) == "yandex,mistral,xai,gemini,chatgpt", Ids(local) + " | " + Ids(api));
+        report.Check("engines: LOCAL OCR switches Tesseract, Surya and Dev Manager, API OCR the five providers",
+            Ids(local) == "tesseract,surya,dev_manager" && Ids(api) == "chatgpt,yandex,mistral,xai,gemini", Ids(local) + " | " + Ids(api));
         var first = api.Chosen;
+        report.Check("engines: OpenAI starts the API page", first == "chatgpt", first);
         var store = new ValueStore(_told!.Layout.Shared);
         var node = api.Operations.First(one => one.Id == "ocr_api_run");
         Field Of(string id) => node.Fields.First(field => field.Id == id);

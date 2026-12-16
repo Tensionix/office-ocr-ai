@@ -4,11 +4,8 @@ providers:
   openai:
     enabled: true
     # Suggested OpenAI OCR choices:
-    # - gpt-4.1: balanced default for mixed office archives
-    # - gpt-5.4: highest-quality mode for difficult documents
-    # - gpt-5.4-mini: faster and cheaper for cleaner large batches
-    # - gpt-5.4-nano: extreme budget mode, use only when cost matters more than OCR quality
-    model: GPT-4.1  # available: gpt-4.1, gpt-5.4, gpt-5.4-mini, gpt-5.4-nano
+    # Terra by default. Luna is cheaper. Sol and Astra are manual options.
+    model: gpt-6.1-terra
 
   gemini:
     enabled: true
@@ -70,7 +67,7 @@ ocr:
         median_filter_size: 3
       openai:
         pages_per_batch: 3
-        fallback_to_gemini_on_region_error: true
+        fallback_to_gemini_on_region_error: false
         timeout_sec: 180
         max_retries: 4
         reasoning_effort: minimal
@@ -112,7 +109,7 @@ ocr:
         median_filter_size: 3
       openai:
         pages_per_batch: 4
-        fallback_to_gemini_on_region_error: true
+        fallback_to_gemini_on_region_error: false
         timeout_sec: 240
         max_retries: 5
         reasoning_effort: minimal

@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import mimetypes
+from .ocr_pricing import RATES, price
 import random
 import re
 import time
@@ -49,7 +50,7 @@ def _print_retry(attempt: int, max_retries: int, sleep_sec: float, exc: Exceptio
         msg = msg[:220] + "…"
     print(f"  [NET] retry {attempt}/{max_retries} in {sleep_sec:.1f}s: {exc.__class__.__name__}: {msg}")
 
-def extract_usage(resp: Any) -> Dict[str, int]:
+def extract_usage(resp: Any) -> Dict[str, Any]:
     usage = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0, "reasoning_tokens": 0}
     u = getattr(resp, "usage", None)
     if not u:
@@ -70,6 +71,13 @@ def extract_usage(resp: Any) -> Dict[str, int]:
     else:
         usage["reasoning_tokens"] = _get_attr(u, "reasoning_tokens")
 
+    inputs = u.get("input_tokens_details") if isinstance(u, dict) else getattr(u, "input_tokens_details", None)
+    if inputs:
+        writes = inputs.get("cache_write_tokens_details") if isinstance(inputs, dict) else getattr(inputs, "cache_write_tokens_details", None)
+        for key in ("cached_tokens", "cache_write_tokens"):
+            usage[key] = _get_attr(inputs, key)
+        for key in ("ttl_30m_tokens", "ttl_12h_tokens"):
+            usage[key] = _get_attr(writes, key)
     return usage
 
 
@@ -247,7 +255,12 @@ def call_markdown_vision(
     doc_hash: str,
     chunk_index: int,
     verbosity: str = "low",
-) -> Tuple[str, Dict[str, int], str]:
+) -> Tuple[str, Dict[str, Any], str]:
+    latest = model.lower() in RATES
+    if latest:
+        reasoning_effort = "medium" if reasoning_effort in (None, "minimal", "none") else reasoning_effort
+        if service_tier == "auto":
+            service_tier = "default"
     last_raw = ""
 
     content = [{"type": "input_text", "text": user_prompt}]
@@ -256,7 +269,7 @@ def call_markdown_vision(
             {
                 "type": "input_image",
                 "image_url": _file_to_data_url(image_path),
-                "detail": "high",
+                "detail": "original" if latest else "high",
             }
         )
 
@@ -273,6 +286,8 @@ def call_markdown_vision(
                 "max_output_tokens": max_output_tokens,
                 "text": {"verbosity": verbosity},
             }
+            if latest:
+                kwargs["store"] = False
             if reasoning_effort and str(reasoning_effort).lower() != "none":
                 kwargs["reasoning"] = {"effort": reasoning_effort}
             if service_tier and service_tier != "auto":
@@ -323,7 +338,14 @@ def call_markdown_vision(
             if not last_raw:
                 raise ValueError("Empty model response text")
             tier = str(getattr(resp, "service_tier", "")) or str(getattr(resp, "serviceTier", "")) or "unknown"
-            return last_raw, extract_usage(resp), tier
+            usage = extract_usage(resp)
+            dollars = price(model, usage, tier)
+            if dollars is not None:
+                usage["cost_usd_estimate"] = dollars
+                print(f"[OpenAI] {model} | {usage['input_tokens']} in, {usage['output_tokens']} out | USD {dollars:.8f}")
+            if getattr(resp, "status", None) == "incomplete":
+                raise ValueError("Incomplete OCR response. Check the output limit; the page was not cached.")
+            return last_raw, usage, tier
 
         except Exception as exc:
             msg = str(exc).lower()

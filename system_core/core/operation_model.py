@@ -34,17 +34,17 @@ PATH_KINDS = {"path", "folder", "file"}
 
 # The two families of OCR the window builds from the one operation `ocr_brick`
 # (app.py `_root_ocr_nodes`): the free engines of this machine and the paid ones.
-LOCAL_OCR_ENGINE_IDS = ("tesseract", "surya")
+LOCAL_OCR_ENGINE_IDS = ("tesseract", "surya", "dev_manager")
 API_OCR_ENGINE_IDS = ("yandex", "mistral", "xai", "gemini", "chatgpt")
 OCR_FAMILIES = (
     {
         "id": "ocr_local", "run": "ocr_local_run", "engines": LOCAL_OCR_ENGINE_IDS, "default": "tesseract",
         "title": "Local OCR", "title_ru": "Локальный OCR",
-        "description": "Free/local OCR with preprocessing, Tesseract and Surya modes.",
-        "description_ru": "Бесплатный локальный OCR с препроцессингом: Tesseract и Surya.",
+        "description": "Free/local OCR with preprocessing, Tesseract, Surya and Dev Manager modes.",
+        "description_ru": "Бесплатный локальный OCR с препроцессингом: Tesseract, Surya и Dev Manager.",
     },
     {
-        "id": "ocr_api", "run": "ocr_api_run", "engines": API_OCR_ENGINE_IDS, "default": "yandex",
+        "id": "ocr_api", "run": "ocr_api_run", "engines": API_OCR_ENGINE_IDS, "default": "chatgpt",
         "title": "Paid API OCR", "title_ru": "Платный API OCR",
         "description": "Paid OCR/vision models through Yandex, Mistral, xAI, Gemini, and ChatGPT.",
         "description_ru": "Платные OCR/vision-модели через Yandex, Mistral, xAI, Gemini и ChatGPT.",

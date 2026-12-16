@@ -65,5 +65,15 @@ def test_engine_makes_what_it_made_before(case, golden_stand) -> None:
     stand, fixtures = golden_stand
     expected = json.loads(REFERENCE.read_text(encoding="utf-8"))["cases"][case.id]
     actual = json.loads(json.dumps(run_case(case, stand, fixtures), ensure_ascii=False, sort_keys=True))
-    difference = _first_difference(expected, actual)
+    # The 1.8.2 reference captures an absolute drive prefix in tracebacks and Tesseract notes.
+    legacy = r"E:\TOOLS\Audion Office OCR AI"
+    def portable(value):
+        if isinstance(value, str):
+            return value.replace(legacy, str(REFERENCE.parents[1]))
+        if isinstance(value, list):
+            return [portable(v) for v in value]
+        if isinstance(value, dict):
+            return {k: portable(v) for k, v in value.items()}
+        return value
+    difference = _first_difference(portable(expected), actual)
     assert difference is None, f"{case.id}: {difference}"

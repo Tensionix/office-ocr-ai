@@ -2,7 +2,7 @@ tool:
   id: audion_office_ocr_ai
   name: "Audion Office OCR AI"
   category: "OCR / Office"
-  version: "0.2.0-gui-preview"
+  version: "2.1.0"
 
 paths:
   input: "input"
@@ -100,6 +100,12 @@ operation_groups:
                 tone: "local"
                 tooltip: "Local Surya OCR/layout through the optional portable runtime."
                 tooltip_ru: "Локальный Surya OCR/layout через optional portable runtime."
+              - value: "dev_manager"
+                label: "Dev Manager"
+                label_ru: "Dev Manager"
+                tone: "local"
+                tooltip: "Use the active Vision model on this computer."
+                tooltip_ru: "Активная Vision-модель на этом компьютере."
               - value: "yandex"
                 label: "Yandex"
                 label_ru: "Yandex"
@@ -540,7 +546,7 @@ operation_groups:
             type: "toggle"
             group: "local_access"
             show_if:
-              ocr_engine: ["yandex", "xai", "gemini", "chatgpt"]
+              ocr_engine: ["yandex", "xai", "gemini", "chatgpt", "dev_manager"]
             label: "Tesseract 2-pass"
             label_ru: "2-pass Tesseract"
             default: false
@@ -578,7 +584,7 @@ operation_groups:
             type: "toggle"
             group: "local_access"
             show_if:
-              ocr_engine: ["xai", "gemini", "chatgpt"]
+              ocr_engine: ["xai", "gemini", "chatgpt", "dev_manager"]
               ocr_tesseract_2pass: true
             label: "Use as hint"
             label_ru: "Дать как подсказку"
@@ -590,7 +596,7 @@ operation_groups:
             type: "text"
             group: "local_access"
             show_if:
-              ocr_engine: ["yandex", "mistral", "xai", "gemini", "chatgpt"]
+              ocr_engine: ["yandex", "mistral", "xai", "gemini", "chatgpt", "dev_manager"]
               ocr_tesseract_2pass: true
             label: "2-pass language"
             label_ru: "Язык 2-pass"
@@ -602,7 +608,7 @@ operation_groups:
             type: "number"
             group: "local_access"
             show_if:
-              ocr_engine: ["yandex", "mistral", "xai", "gemini", "chatgpt"]
+              ocr_engine: ["yandex", "mistral", "xai", "gemini", "chatgpt", "dev_manager"]
               ocr_tesseract_2pass: true
             label: "2-pass PSM"
             label_ru: "2-pass PSM"
@@ -618,7 +624,7 @@ operation_groups:
             group: "advanced"
             advanced: true
             show_if:
-              ocr_engine: ["xai", "gemini", "chatgpt"]
+              ocr_engine: ["xai", "gemini", "chatgpt", "dev_manager"]
               ocr_tesseract_2pass: true
               ocr_tesseract_2pass_hint: true
             label: "Hint chars"
@@ -630,6 +636,20 @@ operation_groups:
             span: "compact"
             hint: "Maximum Tesseract text sent into the paid vision prompt."
             hint_ru: "Максимум текста Tesseract, который попадёт в prompt платной vision-модели."
+          - id: dev_manager_port
+            type: "number"
+            group: "local_access"
+            show_if:
+              ocr_engine: "dev_manager"
+            label: "Dev Manager port"
+            label_ru: "Порт Dev Manager"
+            default: 8081
+            min: 1024
+            max: 65535
+            step: 1
+            span: "half"
+            hint: "Local AI → Servers → Vision → Start. Only 127.0.0.1. No API key or cloud fallback."
+            hint_ru: "Local AI → Серверы → Vision → Запустить. Только 127.0.0.1, без ключей и перехода в облако."
           - id: surya_backend
             type: "radio"
             hidden: true
@@ -999,12 +1019,26 @@ operation_groups:
               ocr_engine: "chatgpt"
             label: "OpenAI model"
             label_ru: "Модель OpenAI"
-            default: "gpt-4.1"
+            default: "gpt-6.1-terra"
+            hint: "Terra by default. Luna for economy. See OCR Check → Cost before a batch."
+            hint_ru: "Terra по умолчанию. Luna для экономии. Перед пачкой откройте «Проверка OCR → Стоимость»."
             options_source: "system_core.services.office_service:openai_model_options"
             cache_seconds: 900
             cache_fields: ["openai_api_key"]
             span: "full"
             options:
+              - value: "gpt-6.1-terra"
+                label: "GPT-6.1 Terra"
+                label_ru: "GPT-6.1 Terra"
+              - value: "gpt-6-luna"
+                label: "GPT-6 Luna"
+                label_ru: "GPT-6 Luna"
+              - value: "gpt-6.2-sol"
+                label: "GPT-6.2 Sol"
+                label_ru: "GPT-6.2 Sol"
+              - value: "gpt-6.3-astra"
+                label: "GPT-6.3 Astra"
+                label_ru: "GPT-6.3 Astra"
               - value: "gpt-4.1"
                 label: "gpt-4.1"
                 label_ru: "gpt-4.1"
@@ -1044,7 +1078,7 @@ operation_groups:
             type: "textarea"
             group: "parameters"
             show_if:
-              ocr_engine: ["xai", "gemini", "chatgpt"]
+              ocr_engine: ["xai", "gemini", "chatgpt", "dev_manager"]
             label: "Vision OCR prompt"
             label_ru: "Промпт Vision OCR"
             default_file: "config/ocr_prompt_vision_ocr.md"
@@ -1278,7 +1312,7 @@ operation_groups:
             choice_columns: 4
             label: "Model"
             label_ru: "Модель"
-            default: "gpt-4.1"
+            default: "gpt-6.1-terra"
             options_source: "system_core.services.office_service:openai_model_options"
             cache_seconds: 900
             cache_fields: ["openai_api_key"]
@@ -2238,6 +2272,9 @@ operation_groups:
               - value: "surya"
                 label: "Surya"
                 label_ru: "Surya"
+              - value: "dev_manager"
+                label: "Dev Manager"
+                label_ru: "Dev Manager"
             selection_buttons:
               - mode: "all"
                 label: "All local"
@@ -2421,6 +2458,20 @@ operation_groups:
             max: 13
             step: 1
             span: "compact"
+          - id: dev_manager_port
+            type: "number"
+            group: "local_access"
+            show_if:
+              benchmark_local_engines: "dev_manager"
+            label: "Dev Manager port"
+            label_ru: "Порт Dev Manager"
+            default: 8081
+            min: 1024
+            max: 65535
+            step: 1
+            span: "half"
+            hint: "Local AI → Servers → Vision → Start. Only 127.0.0.1. No API key or cloud fallback."
+            hint_ru: "Local AI → Серверы → Vision → Запустить. Только 127.0.0.1, без ключей и перехода в облако."
           - id: surya_backend
             type: "radio"
             hidden: true
@@ -2636,7 +2687,7 @@ operation_groups:
               benchmark_api_engines: "chatgpt"
             label: "OpenAI model"
             label_ru: "Модель OpenAI"
-            default: "gpt-4.1"
+            default: "gpt-6.1-terra"
             options_source: "system_core.services.office_service:openai_model_options"
             cache_seconds: 900
             cache_fields: ["openai_api_key"]
@@ -2692,13 +2743,63 @@ operation_groups:
                 label: "GPU 0"
                 label_ru: "GPU 0"
                 tone: "gpu"
+      - id: openai_cost_preview
+        title: "Estimate OpenAI cost"
+        title_ru: "Оценить стоимость OpenAI"
+        description: "Count pages in Source without sending scans or changing files. Estimate one call per page, including a 30-minute cache write."
+        description_ru: "Подсчёт страниц в исходной папке без отправки сканов и изменения файлов. Один запрос на страницу с записью кэша на 30 минут."
+        service: "system_core.services.office_service:openai_cost_preview"
+        kind: "safe"
+        fields:
+          - id: cost_input_tokens
+            type: "number"
+            group: "parameters"
+            label: "Input tokens per page"
+            label_ru: "Входных токенов на страницу"
+            default: 5000
+            min: 1
+            max: 272000
+            step: 100
+            hint: "Image and prompt. Adjust using the usage report for a sample page."
+            hint_ru: "Изображение и запрос. Уточните по отчёту о расходе на пробной странице."
+          - id: cost_output_tokens
+            type: "number"
+            group: "parameters"
+            label: "Output tokens including reasoning"
+            label_ru: "Выходных токенов с рассуждениями"
+            default: 3000
+            min: 1
+            max: 12000
+            step: 100
+            hint: "Indicative USD estimate before credits, excluding retries."
+            hint_ru: "Примерная стоимость в долларах до зачёта кредитов, без повторных попыток."
+      - id: dev_manager_probe
+        title: "Test Dev Manager"
+        title_ru: "Проверить Dev Manager"
+        description: "Read the active model ID from Local AI. No document is sent."
+        description_ru: "Узнать имя активной модели Local AI. Документ не передаётся."
+        service: "system_core.services.office_service:dev_manager_probe"
+        kind: "safe"
+        fields:
+          - id: dev_manager_port
+            type: "number"
+            group: "local_access"
+            label: "Dev Manager port"
+            label_ru: "Порт Dev Manager"
+            default: 8081
+            min: 1024
+            max: 65535
+            step: 1
+            span: "half"
+            hint: "Local AI → Servers → Vision → Start. Only 127.0.0.1. No API key or cloud fallback."
+            hint_ru: "Local AI → Серверы → Vision → Запустить. Только 127.0.0.1, без ключей и перехода в облако."
       - id: numeric_check_pass
         title: "Numeric check"
         title_ru: "Проверка реквизитов"
-        description: "Crop numeric legal/financial lines on one page and verify exact identifiers with a selected xAI vision model."
-        description_ru: "Вырезать числовые юридические/финансовые строки на одной странице и проверить точные реквизиты выбранной xAI vision-моделью."
-        tooltip: "Use this after OCR when contract numbers, IKZ, INN/KPP, account numbers, dates or sums matter. In Auto mode Tesseract is used only if present; otherwise the selected Grok model checks the page directly."
-        tooltip_ru: "Используйте после OCR, когда важны номера контрактов, ИКЗ, ИНН/КПП, счета, даты или суммы. В режиме Авто Tesseract используется только если установлен; иначе выбранная Grok-модель проверяет страницу напрямую."
+        description: "Crop numeric legal/financial lines on one page and verify exact identifiers with a selected vision model."
+        description_ru: "Вырезать числовые юридические/финансовые строки на одной странице и проверить точные реквизиты выбранной Vision-моделью."
+        tooltip: "Use this after OCR when contract numbers, IKZ, INN/KPP, account numbers, dates or sums matter. In Auto mode Tesseract is used only if present; otherwise the selected model checks the page directly."
+        tooltip_ru: "Используйте после OCR, когда важны номера контрактов, ИКЗ, ИНН/КПП, счета, даты или суммы. В режиме Авто Tesseract используется только если установлен; иначе выбранная модель проверяет страницу напрямую."
         service: "system_core.services.office_service:numeric_check_pass"
         kind: "safe"
         fields:
@@ -2735,7 +2836,98 @@ operation_groups:
             span: "compact"
             hint: "300 DPI is a good default for legal scans; raise it only when tiny numbers are unreadable."
             hint_ru: "300 DPI обычно достаточно для юридических сканов; повышайте только если мелкие цифры не читаются."
+          - id: numeric_provider
+            type: "radio"
+            group: "model"
+            label: "Verifier"
+            label_ru: "Проверка через"
+            default: "openai"
+            span: "full"
+            options:
+              - {value: "openai", label: "OpenAI", label_ru: "OpenAI"}
+              - {value: "dev_manager", label: "Dev Manager", label_ru: "Dev Manager"}
+              - {value: "xai", label: "xAI", label_ru: "xAI"}
+          - id: dev_manager_port
+            type: "number"
+            group: "local_access"
+            show_if:
+              numeric_provider: "dev_manager"
+            label: "Dev Manager port"
+            label_ru: "Порт Dev Manager"
+            default: 8081
+            min: 1024
+            max: 65535
+            step: 1
+            span: "half"
+            hint: "Local AI → Servers → Vision → Start. Only 127.0.0.1. No API key or cloud fallback."
+            hint_ru: "Local AI → Серверы → Vision → Запустить. Только 127.0.0.1, без ключей и перехода в облако."
+          - id: openai_model
+            type: "radio"
+            choice_style: "buttons"
+            choice_columns: 4
+            group: "model"
+            show_if:
+              numeric_provider: "openai"
+            label: "OpenAI model"
+            label_ru: "Модель OpenAI"
+            default: "gpt-6.1-terra"
+            hint: "Terra by default. Luna for economy. See OCR Check → Cost before a batch."
+            hint_ru: "Terra по умолчанию. Luna для экономии. Перед пачкой откройте «Проверка OCR → Стоимость»."
+            options_source: "system_core.services.office_service:openai_model_options"
+            cache_seconds: 900
+            cache_fields: ["openai_api_key"]
+            span: "full"
+            options:
+              - value: "gpt-6.1-terra"
+                label: "GPT-6.1 Terra"
+                label_ru: "GPT-6.1 Terra"
+              - value: "gpt-6-luna"
+                label: "GPT-6 Luna"
+                label_ru: "GPT-6 Luna"
+              - value: "gpt-6.2-sol"
+                label: "GPT-6.2 Sol"
+                label_ru: "GPT-6.2 Sol"
+              - value: "gpt-6.3-astra"
+                label: "GPT-6.3 Astra"
+                label_ru: "GPT-6.3 Astra"
+              - value: "gpt-4.1"
+                label: "gpt-4.1"
+                label_ru: "gpt-4.1"
+                tone: "vision"
+                tooltip: "Project-proven balanced OCR/vision model."
+                tooltip_ru: "Проверенная в проекте сбалансированная OCR/vision-модель."
+              - value: "gpt-5.4"
+                label: "gpt-5.4"
+                label_ru: "gpt-5.4"
+                tone: "warn"
+                tooltip: "Quality mode for difficult documents."
+                tooltip_ru: "Режим качества для сложных документов."
+              - value: "gpt-5.4-mini"
+                label: "gpt-5.4-mini"
+                label_ru: "gpt-5.4-mini"
+                tone: "vision"
+                tooltip: "Fast/cost-balanced OCR mode."
+                tooltip_ru: "Быстрый и умеренный по стоимости OCR-режим."
+              - value: "gpt-5.4-nano"
+                label: "gpt-5.4-nano"
+                label_ru: "gpt-5.4-nano"
+                tone: "vision"
+                tooltip: "Budget OCR/data-extraction mode."
+                tooltip_ru: "Бюджетный режим OCR/data extraction."
+          - id: openai_api_key
+            type: "select"
+            group: "access"
+            show_if:
+              numeric_provider: "openai"
+            label: "OpenAI key"
+            label_ru: "Ключ OpenAI"
+            default: ""
+            options_source: "system_core.services.office_service:openai_api_key_options"
+            cache_seconds: 10
+            span: "half"
           - id: xai_model
+            show_if:
+              numeric_provider: "xai"
             type: "radio"
             choice_style: "buttons"
             choice_columns: 4
@@ -2765,6 +2957,8 @@ operation_groups:
                 label_ru: "4.20 quality"
                 tone: "warn"
           - id: xai_api_key
+            show_if:
+              numeric_provider: "xai"
             type: "select"
             group: "access"
             label: "xAI key"
@@ -3060,7 +3254,7 @@ operation_groups:
         title_ru: "xAI OCR smoke test"
         description: "Send one generated test image to xAI vision OCR to validate key and model access."
         description_ru: "Отправить одно тестовое изображение в xAI vision OCR для проверки ключа и доступа к модели."
-        tooltip: "A tiny xAI vision check: sends one generated image to the selected Grok model and verifies that image-to-text works."
+        tooltip: "A tiny xAI vision check: sends one generated image to the selected model and verifies that image-to-text works."
         tooltip_ru: "Маленькая проверка xAI vision: отправляет одно сгенерированное изображение выбранной Grok-модели и проверяет image-to-text."
         service: "system_core.services.office_service:xai_ocr_smoke"
         kind: "safe"

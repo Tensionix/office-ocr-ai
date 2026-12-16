@@ -3,6 +3,7 @@
 **Contents**
 
 - [Quick Route](#quick-route)
+- [OpenAI and local models](#openai-and-local-models)
 - [The Window](#the-window)
 - [Source and Target](#source-and-target)
 - [Sections](#sections)
@@ -24,6 +25,24 @@ Audion Office OCR AI converts office files, PDFs, images and scans into a provid
 3. Open a section in the band under the header, then its page, then the switch of the engine or the provider.
 4. Tick the deliverables, press the run button at the right of the page head.
 5. Watch the terminal; the results are in `output\`, or in the folder chosen as `TARGET`.
+
+## OpenAI and local models
+
+1. For paid OCR open **API OCR → OpenAI**. GPT-6.1 Terra is selected by default. Choose an API key for the intended organization. GPT-6 Luna is the economy option. GPT-6.2 Sol and GPT-6.3 Astra require manual selection. There is no automatic upgrade. Starting this operation sends scans to the provider.
+2. Before a batch select the source folder and open **OCR Check → Cost**. Enter expected input tokens (image and prompt) and output tokens (including reasoning) per page. The offline estimate counts PDF pages and image files and compares four GPT models in USD. The initial 5,000 and 3,000 tokens assume one call per page and a 30-minute cache write. Adjust the figures using a sample page. This forecast excludes credits and retries and does not cap spending.
+3. Main OCR logs the estimated price per page. `report/<run>/vision_usage.jsonl` records tokens, model, local cache hits and running totals. Standard rates dated 2026-12-16 account for API cache reads and writes. Unknown rates leave the total incomplete. Check your actual bill in OpenAI billing.
+4. Open **Audion Dev Manager → Local AI → Servers**, select a compatible image model and engine, enable Vision and start the server. In Office OCR AI choose **OCR Check → Dev Manager**, enter the matching port and verify the model name. This queries the model list without sending a document. Test one page via **Local OCR → Dev Manager** to verify image support. Keep the server running for the batch.
+5. In **OCR Check → Compare engines**, select Dev Manager alongside Tesseract. Leave paid APIs disabled for confidential files. In **Check the numbers**, select Dev Manager, OpenAI or xAI separately. Try a full page first for small tables. Compare addresses, identifiers, empty cells and column headers with the original before export.
+
+Local OCR connects only to `127.0.0.1`, normally on port `8081`. It sends full pages up to 1800 pixels on the long side, or selected areas in the numeric check. It never launches adjacent executables, downloads weights or falls back to cloud when the local server fails. Tesseract works independently.
+
+~~~powershell
+.\ocr_cli.cmd run --operation openai_cost_preview --source "D:\Scans"
+.\ocr_cli.cmd run --operation dev_manager_probe --set dev_manager_port=8081
+.\ocr_cli.cmd run --operation ocr_local_run --set ocr_engine=dev_manager --set dev_manager_port=8081
+~~~
+
+The last command uses the application’s `input` folder. Save any files you need from `input` and `output` before mirroring an external source.
 
 ## The Window
 

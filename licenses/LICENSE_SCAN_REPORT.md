@@ -1,12 +1,12 @@
 # Audion Build Licenses Scan Report
 
 - Project: **Audion Office OCR AI** (`audion-office-ocr-ai`)
-- Run: `20261015T233608Z_audion-office-ocr-ai_b9019878`
+- Run: `20261216T000435Z_audion-office-ocr-ai_7a2e26f5`
 - Scan root (from the project root): `.`
 - Output (from the project root): `licenses`
 - Status: **REVIEW**
-- Components: 188
-- Bundled: 188
+- Components: 179
+- Bundled: 179
 - Optional runtime: 0
 
 ## Issues
@@ -20,7 +20,7 @@
 | Component | Change | Old | New |
 |---|---|---:|---:|
 | annotated-types | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.8.0 | 0.8.0 |
-| anyio | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 4.15.1 | 4.15.1 |
+| anyio | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 4.16.0 | 4.16.0 |
 | Audion launcher | `UNCHANGED` | bundled | bundled |
 | Avalonia | `UNCHANGED` | 12.1.4 | 12.1.4 |
 | Avalonia.Angle.Windows.Natives | `UNCHANGED` | 2.1.27548.20260419 | 2.1.27548.20260419 |
@@ -38,49 +38,45 @@
 | azure-ai-contentunderstanding | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.2.0b3 | 1.2.0b3 |
 | azure-ai-documentintelligence | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.0.2 | 1.0.2 |
 | azure-core | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.41.0 | 1.41.0 |
-| azure-identity | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.26.0 | 1.26.0 |
+| azure-identity | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.27.1 | 1.27.1 |
 | beautifulsoup4 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 4.15.0 | 4.15.0 |
 | build | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.6.1 | 1.6.1 |
-| certifi | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2026.7.22 | 2026.7.22 |
+| certifi | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2026.11.20 | 2026.11.20 |
 | cffi | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.1.1 | 2.1.1 |
-| charset-normalizer | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.5.2 | 3.5.2 |
-| click | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 8.5.0 | 8.5.0 |
+| charset-normalizer | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.5.3 | 3.5.3 |
+| click | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 8.5.1 | 8.5.1 |
 | cobble | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.1.4 | 0.1.4 |
 | colorama | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.4.6 | 0.4.6 |
-| coloredlogs | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 15.0.1 | 15.0.1 |
-| cryptography | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 50.0.2 | 50.0.2 |
+| cryptography | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 51.0.1 | 51.0.1 |
 | defusedxml | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.7.1 | 0.7.1 |
 | distro | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.9.0 | 1.9.0 |
 | et_xmlfile | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.0.0 | 2.0.0 |
-| flatbuffers | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 25.12.19 | 25.12.19 |
-| google-auth | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.62.0 | 2.62.0 |
-| google-genai | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.31.0 | 2.31.0 |
+| flatbuffers | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 26.12.11 | 26.12.11 |
+| google-auth | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.63.7 | 2.63.7 |
+| google-genai | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.10.0 | 3.10.0 |
 | h11 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.16.0 | 0.16.0 |
 | HarfBuzzSharp | `UNCHANGED` | 8.3.1.3 | 8.3.1.3 |
 | HarfBuzzSharp.NativeAssets.Win32 | `UNCHANGED` | 8.3.1.3 | 8.3.1.3 |
-| httpcore | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.0.9 | 1.0.9 |
-| httpcore2 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.13.1 | 2.13.1 |
-| httpx | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.28.1 | 0.28.1 |
-| httpx2 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.13.1 | 2.13.1 |
-| humanfriendly | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 10.0 | 10.0 |
+| httpcore2 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.18.1 | 2.18.1 |
+| httpx2 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.18.1 | 2.18.1 |
 | Humanizer.Core | `UNCHANGED` | 2.14.1 | 2.14.1 |
-| idna | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.20 | 3.20 |
+| idna | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.22 | 3.22 |
 | iniconfig | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.3.1 | 2.3.1 |
 | Inter | `UNCHANGED` | 3.019 | 3.019 |
 | isodate | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.7.2 | 0.7.2 |
 | JetBrains Mono | `UNCHANGED` | 2.211 | 2.211 |
-| jiter | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.17.0 | 0.17.0 |
+| jiter | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.19.0 | 0.19.0 |
 | Json.More.Net | `UNCHANGED` | 2.1.1 | 2.1.1 |
 | JsonPointer.Net | `UNCHANGED` | 5.3.1 | 5.3.1 |
 | JsonSchema.Net | `UNCHANGED` | 7.4.0 | 7.4.0 |
 | Lucide | `UNCHANGED` | 1.48.0 | 1.48.0 |
-| lxml | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 6.1.3 | 6.1.3 |
-| magika | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.6.3 | 0.6.3 |
-| mammoth | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.11.0 | 1.11.0 |
+| lxml | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 6.2.1 | 6.2.1 |
+| magika | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.0.3 | 1.0.3 |
+| mammoth | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.13.1 | 1.13.1 |
 | Markdig.Signed | `UNCHANGED` | 0.44.0 | 0.44.0 |
-| markdown-it-py | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 4.2.0 | 4.2.0 |
-| markdownify | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.2.3 | 1.2.3 |
-| markitdown | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.1.8 | 0.1.8 |
+| markdown-it-py | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 4.3.0 | 4.3.0 |
+| markdownify | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.2.4 | 1.2.4 |
+| markitdown | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.1.10 | 0.1.10 |
 | mdurl | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.1.2 | 0.1.2 |
 | MicroCom.Runtime | `UNCHANGED` | 0.11.6 | 0.11.6 |
 | Microsoft.ApplicationInsights | `UNCHANGED` | 2.23.0 | 2.23.0 |
@@ -91,7 +87,7 @@
 | Microsoft.Management.Infrastructure | `UNCHANGED` | 3.0.0 | 3.0.0 |
 | Microsoft.Management.Infrastructure.CimCmdlets | `UNCHANGED` | 7.6.7 | 7.6.7 |
 | Microsoft.Management.Infrastructure.Runtime.Win | `UNCHANGED` | 3.0.0 | 3.0.0 |
-| Microsoft.NETCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.13 | 10.0.13 |
+| Microsoft.NETCore.App.Runtime.win-x64 | `UNCHANGED` | 10.0.16 | 10.0.16 |
 | Microsoft.PowerShell.Commands.Diagnostics | `UNCHANGED` | 7.6.7 | 7.6.7 |
 | Microsoft.PowerShell.Commands.Management | `UNCHANGED` | 7.6.7 | 7.6.7 |
 | Microsoft.PowerShell.Commands.Utility | `UNCHANGED` | 7.6.7 | 7.6.7 |
@@ -107,58 +103,53 @@
 | Microsoft.Windows.Compatibility | `UNCHANGED` | 10.0.5 | 10.0.5 |
 | Microsoft.WSMan.Management | `UNCHANGED` | 7.6.7 | 7.6.7 |
 | Microsoft.WSMan.Runtime | `UNCHANGED` | 7.6.7 | 7.6.7 |
-| mpmath | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.3.0 | 1.3.0 |
-| msal | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.39.0 | 1.39.0 |
+| msal | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.40.0 | 1.40.0 |
 | msal-extensions | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.3.1 | 1.3.1 |
 | Newtonsoft.Json | `UNCHANGED` | 13.0.4 | 13.0.4 |
-| numpy | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.5.4 | 2.5.4 |
+| numpy | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.5.5 | 2.5.5 |
 | olefile | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.47 | 0.47 |
-| onnxruntime | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.20.1 | 1.20.1 |
-| openai | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.31.0 | 3.31.0 |
+| onnxruntime | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.32.0 | 1.32.0 |
+| openai | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.69.1 | 3.69.1 |
 | openpyxl | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.1.5 | 3.1.5 |
-| packaging | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 26.3 | 26.3 |
-| pandas | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.0.6 | 3.0.6 |
+| packaging | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 26.4 | 26.4 |
+| pandas | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.1.2 | 3.1.2 |
 | pdfminer.six | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 20260107 | 20260107 |
-| pdfplumber | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.11.10 | 0.11.10 |
-| pillow | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 12.3.0 | 12.3.0 |
-| pip | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 26.2.1 | 26.2.1 |
-| pip-tools | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 7.6.2 | 7.6.2 |
+| pdfplumber | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.11.11 | 0.11.11 |
+| pillow | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 13.0.0 | 13.0.0 |
+| pip | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 26.3.1 | 26.3.1 |
+| pip-tools | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 7.7.0 | 7.7.0 |
 | pluggy | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.7.0 | 1.7.0 |
-| protobuf | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 7.36.2 | 7.36.2 |
-| pyasn1 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.6.4 | 0.6.4 |
+| protobuf | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 7.37.0 | 7.37.0 |
+| pyasn1 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.6.5 | 0.6.5 |
 | pyasn1_modules | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.4.2 | 0.4.2 |
-| pycparser | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.11 | 3.11 |
-| pydantic | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.14.1 | 2.14.1 |
-| pydantic_core | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.50.1 | 2.50.1 |
+| pycparser | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.12 | 3.12 |
+| pydantic | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.14.4 | 2.14.4 |
+| pydantic_core | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.50.5 | 2.50.5 |
 | pydub | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.25.1 | 0.25.1 |
 | Pygments | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.21.0 | 2.21.0 |
 | PyJWT | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.15.1 | 2.15.1 |
-| pymupdf | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.28.2 | 1.28.2 |
-| pypdfium2 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 5.14.0 | 5.14.0 |
+| pymupdf | `LICENSE_CHANGED_TO_APPROVED_PROFILE` | 2.2 | 1.28.2 |
+| pypdfium2 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 5.15.2 | 5.15.2 |
 | pyproject_hooks | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.3.3 | 1.3.3 |
-| pyreadline3 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.5.6 | 3.5.6 |
 | pytesseract | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.3.13 | 0.3.13 |
-| pytest | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 9.1.1 | 9.1.1 |
-| python-dateutil | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.9.0.post0 | 2.9.0.post0 |
+| pytest | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 9.2.0 | 9.2.0 |
+| python-dateutil | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 4.0.0 | 4.0.0 |
 | python-docx | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.2.0 | 1.2.0 |
-| python-dotenv | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.2.4 | 1.2.4 |
 | Python Embedded | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.12.x | 3.12.x |
 | python-pptx | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.0.2 | 1.0.2 |
 | pywin32 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 312 | 312 |
-| PyYAML | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 6.0.3 | 6.0.3 |
+| PyYAML | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 6.0.5 | 6.0.5 |
 | requests | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.34.2 | 2.34.2 |
 | rich | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 15.0.0 | 15.0.0 |
 | runtime.native.System.Data.SqlClient.sni | `UNCHANGED` | 4.4.0 | 4.4.0 |
 | runtime.win-x64.runtime.native.System.Data.SqlClient.sni | `UNCHANGED` | 4.4.0 | 4.4.0 |
-| setuptools | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 84.0.0 | 84.0.0 |
+| setuptools | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 84.2.1 | 84.2.1 |
 | Simple Icons | `UNCHANGED` | 16.32.0 | 16.32.0 |
-| six | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.17.0 | 1.17.0 |
 | SkiaSharp | `UNCHANGED` | 3.119.4 | 3.119.4 |
 | SkiaSharp.NativeAssets.Win32 | `UNCHANGED` | 3.119.4 | 3.119.4 |
 | sniffio | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.3.1 | 1.3.1 |
-| soupsieve | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.0.3 | 3.0.3 |
-| SpeechRecognition | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.17.0 | 3.17.0 |
-| sympy | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.14.0 | 1.14.0 |
+| soupsieve | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 4.1.5 | 4.1.5 |
+| SpeechRecognition | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.18.0 | 3.18.0 |
 | System.CodeDom | `UNCHANGED` | 10.0.5 | 10.0.5 |
 | System.ComponentModel.Composition | `UNCHANGED` | 10.0.5 | 10.0.5 |
 | System.ComponentModel.Composition.Registration | `UNCHANGED` | 10.0.5 | 10.0.5 |
@@ -196,17 +187,22 @@
 | Tesseract OCR | `UNCHANGED` | present-in-release | present-in-release |
 | Tesseract OCR native dependency DLL bundle | `UNCHANGED` | present-in-release | present-in-release |
 | Tmds.DBus.Protocol | `UNCHANGED` | 0.94.1 | 0.94.1 |
-| tqdm | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 4.70.1 | 4.70.1 |
+| tqdm | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 4.70.2 | 4.70.2 |
 | truststore | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.10.5 | 0.10.5 |
 | typing_extensions | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 4.16.0 | 4.16.0 |
-| typing-inspection | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.4.4 | 0.4.4 |
-| tzdata | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2026.5 | 2026.5 |
-| urllib3 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.8.0 | 2.8.0 |
-| websockets | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 16.1.1 | 16.1.1 |
+| typing-inspection | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.4.5 | 0.4.5 |
+| tzdata | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2026.6 | 2026.6 |
+| urllib3 | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.8.1 | 2.8.1 |
+| websockets | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 17.4 | 17.4 |
 | wheel | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 0.48.0 | 0.48.0 |
 | xlrd | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 2.0.2 | 2.0.2 |
-| xlsxwriter | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.2.9 | 3.2.9 |
-| youtube-transcript-api | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.2.4 | 1.2.4 |
+| xlsxwriter | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 3.3.6 | 3.3.6 |
+| youtube-transcript-api | `VERSION_OR_ARTIFACT_CHANGED_LICENSE_SAME` | 1.2.6 | 1.2.6 |
+| networkx | `REMOVED_COMPONENT` | 3.7 | - |
+| psutil | `REMOVED_COMPONENT` | 7.2.2 | - |
+| pymupdf_layout | `REMOVED_COMPONENT` | 2.2 | - |
+| pymupdf4llm | `REMOVED_COMPONENT` | 2.2 | - |
+| tabulate | `REMOVED_COMPONENT` | 0.10.0 | - |
 
 ## Licence rules
 
@@ -229,7 +225,6 @@ The project's own code is read as **Apache-2.0** (the licence skeleton of the or
 | pymupdf | `GPL-3.0 AND Proprietary` | - | python_import | GPL 3.0: standard text supplied |
 | pypdfium2 | `BSD-3-Clause AND Apache-2.0` | - | python_import | Apache 2.0: in the component |
 | pytesseract | `Apache-2.0` | - | python_import | Apache 2.0: in the component |
-| python-dateutil | `not recognised` | - | python_import | - |
 | requests | `Apache-2.0` | - | python_import | Apache 2.0: in the component |
 | sniffio | `MIT` | MIT or Apache-2.0 | python_import | - |
 | tenacity | `Apache-2.0` | - | python_import | Apache 2.0: in the component |

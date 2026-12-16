@@ -18,7 +18,8 @@ openai
 openpyxl
 numpy>=1.26
 Pillow
-PyMuPDF
+# Keep the tested 1.x API. 2.x adds layout and LLM packages unused by OCR.
+PyMuPDF==1.28.2
 pytesseract
 pywin32
 python-docx

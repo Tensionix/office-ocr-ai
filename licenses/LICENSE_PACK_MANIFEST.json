@@ -1,7 +1,7 @@
 {
   "schema": "audion.build_licenses.pack_manifest.v1",
-  "generated_utc": "2026-10-15T23:36:39Z",
-  "run_id": "20261015T233608Z_audion-office-ocr-ai_b9019878",
+  "generated_utc": "2026-12-16T00:04:59Z",
+  "run_id": "20261216T000435Z_audion-office-ocr-ai_7a2e26f5",
   "project_id": "audion-office-ocr-ai",
   "project_name": "Audion Office OCR AI",
   "scan_root": ".",
@@ -9,28 +9,28 @@
   "files": [
     {
       "name": "THIRD_PARTY_NOTICES.txt",
-      "sha256": "6f79d3b8f1ed30dd54b0b98605037aa922219a8028c8cce681846034684ee704",
-      "size": 1563071
+      "sha256": "3cb26bf9fa45092060bacb2c3f143fa47e37bf94352a0449dc63a8383023a532",
+      "size": 1673062
     },
     {
       "name": "SOURCE_CODE_AVAILABILITY.txt",
-      "sha256": "437e85be488cd43c39da9afb966652ce596b9ad4acd1c0cd1abecec140e2a497",
-      "size": 13479
+      "sha256": "3a670dc11f7a8e5a071adfa1f2ff9fd86b06f3441e2e9416ab0f71b7539f0a34",
+      "size": 13482
     },
     {
       "name": "COMPONENTS.json",
-      "sha256": "a74c46e4b7615375201dc39a98295e732502ac5c9aeb05c871e837d2f1a46b04",
-      "size": 313842
+      "sha256": "9dfba909e43c78081e02097a419d5f41a38c04d4447207c41dbdf3a1063ef18e",
+      "size": 309417
     },
     {
       "name": "_records.json",
-      "sha256": "3336cb6581f0ac53b0fdecc43ee22941ebb48a74b776747cc57453eb057ae828",
-      "size": 83688
+      "sha256": "bcd4b3131b7ce05d7d3654c7658317619f659dc977b0ddb132071b2c87c43401",
+      "size": 82731
     },
     {
       "name": "LICENSE_SCAN_REPORT.md",
-      "sha256": "1468ea6d5b8d116cebe08da8ee1e8467489ac832e22f396c61be3f516e06f90b",
-      "size": 16461
+      "sha256": "762c03b9d08c67833d057a4164ad7c63746418c80e326dd9701a70c2e27ff36a",
+      "size": 15940
     }
   ]
 }

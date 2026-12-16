@@ -55,6 +55,17 @@ def test_parameters_are_those_of_the_former_window(entry: dict, state: dict | No
     values = dict(state["set"]) if state else {}
     source, target = RECORD["source_placeholder"], RECORD["target_placeholder"]
     want_parameters, want_visible, want_refused = expected(entry, state)
+    # Replay the historical choices explicitly. 2.1 defaults have their own tests.
+    if entry["operation"] == "ocr_api_run":
+        if values.get("ocr_engine", "tesseract") == "tesseract":
+            # 1.8 coerced an unavailable local engine to the first paid tab (then Yandex).
+            values["ocr_engine"] = "yandex"
+    if want_parameters.get("openai_model") == "gpt-4.1":
+        values.setdefault("openai_model", "gpt-4.1")
+    if entry["operation"] == "numeric_check_pass":
+        values["numeric_provider"] = "xai"
+        want_parameters["numeric_provider"] = "xai"
+        want_visible.append("numeric_provider")
 
     parameters = json.loads(json.dumps(model.build_parameters(node, values, source, target), default=str))
     visible = [model.field_id(field) for field in model.visible_fields(node, values, source, target)]

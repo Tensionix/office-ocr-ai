@@ -10,6 +10,7 @@
     "mistral":   { "kind": "mistral", "profile": "vision", "creds": "config/api_key_mistral.txt" },
     "xai":       { "kind": "vision", "profile": "vision", "creds": "config/api_key_xai.txt" },
     "gemini":    { "kind": "vision", "profile": "vision", "creds": "config/llm-settings.yaml" },
+    "dev_manager": { "kind": "vision", "profile": "vision" },
     "chatgpt":   { "kind": "vision", "profile": "vision", "creds": "config/llm-settings.yaml" }
   }
 }

@@ -35,7 +35,7 @@ class OpenAIVisionAdapter:
         if not api_key:
             raise RuntimeError(f"OpenAI API key is empty or missing: {key_file}")
 
-        model = str(params.get("model") or "gpt-4.1").strip()
+        model = str(params.get("model") or "gpt-6.1-terra").strip()
         prompt = str(params.get("prompt") or _DEFAULT_PROMPT).strip()
         client = OpenAI(api_key=api_key)
         text, usage, route = call_markdown_vision(
@@ -44,7 +44,7 @@ class OpenAIVisionAdapter:
             instructions="You are a careful OCR transcription engine. Do not summarize.",
             user_prompt=prompt,
             image_paths=[clean_png_path],
-            reasoning_effort=str(params.get("reasoning_effort") or "minimal"),
+            reasoning_effort=str(params.get("reasoning_effort") or ("medium" if model.startswith("gpt-6") else "minimal")),
             max_output_tokens=int(params.get("max_output_tokens") or 12000),
             timeout_sec=float(params.get("timeout_sec") or 180),
             max_retries=int(params.get("max_retries") or 3),

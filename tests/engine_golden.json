@@ -291,6 +291,7 @@
     }
    ],
    "result": {
+    "cost_usd_estimate": null,
     "engine": "chatgpt",
     "exit_code": 0,
     "files": 1,
@@ -300,7 +301,8 @@
      "markdown"
     ],
     "output": "text",
-    "pages": 1
+    "pages": 1,
+    "usage_report": "<STAND>\\report\\<TIME>_ocr_api_run\\vision_usage.jsonl"
    }
   },
   "api_gemini": {
@@ -3532,7 +3534,7 @@
       "data": {
        "candidates": 5,
        "checks": 5,
-       "cost_usd_estimate": 0.0,
+       "cost_usd_estimate": null,
        "exit_code": 0,
        "json": "<STAND>\\workspace\\numeric_check\\<TIME>_numeric_check_pass\\page_page1_numeric_check.json",
        "locator": "tesseract",
@@ -3581,7 +3583,7 @@
       "data": {
        "candidates": 5,
        "checks": 5,
-       "cost_usd_estimate": 0.0,
+       "cost_usd_estimate": null,
        "exit_code": 0,
        "json": "<STAND>\\workspace\\numeric_check\\<TIME>_numeric_check_pass\\page_page1_numeric_check.json",
        "locator": "tesseract",
@@ -3766,7 +3768,7 @@
    "result": {
     "candidates": 5,
     "checks": 5,
-    "cost_usd_estimate": 0.0,
+    "cost_usd_estimate": null,
     "exit_code": 0,
     "json": "<STAND>\\workspace\\numeric_check\\<TIME>_numeric_check_pass\\page_page1_numeric_check.json",
     "locator": "tesseract",
@@ -4027,11 +4029,11 @@
       "page": 1,
       "provider": "xai",
       "source": "<STAND>\\input\\page.png",
-      "total_cost_usd_estimate": 0.0
+      "total_cost_usd_estimate": null
      }
     },
     "numeric_check/<TIME>_numeric_check_pass/page_page1_numeric_check.md": {
-     "text": "# Numeric Check: page.png page 1\n\n- provider: `xai`\n- model: `grok-4.3`\n- locator: `tesseract`\n- total_cost_usd_estimate: `0.0`\n\n| ID | Status | Kind | Locator text | Locator digits | Verified values | Verified digits | Seconds | Cost | Crop |\n| ---: | --- | --- | --- | --- | --- | --- | ---: | ---: | --- |\n| 1 | match | money | Итого: 1 234 567,89 руб. | `1234567` | АКТ ПРОВЕРКИ № 2026-117 (xAI) Омская область, город Тара Итого: 1 234 567,89 руб. | `2026117`<br>`1234567` | <N> |  | page_page1_candidate_01_money.png |\n| 2 | match | document_number | АКТ ПРОВЕРКИ № 2026-117 | `2026117` | АКТ ПРОВЕРКИ № 2026-117 (xAI) Омская область, город Тара Итого: 1 234 567,89 руб. | `2026117`<br>`1234567` | <N> |  | page_page1_candidate_02_document_number.png |\n| 3 | mismatch | long_number | 1 452 123,45 2312 456,78 | `1452123`<br>`452312456` | АКТ ПРОВЕРКИ № 2026-117 (xAI) Омская область, город Тара Итого: 1 234 567,89 руб. | `2026117`<br>`1234567` | <N> |  | page_page1_candidate_03_long_number.png |\n| 4 | mismatch | long_number | 2 452 130,10 2312 470,05 | `2452130`<br>`102312470` | АКТ ПРОВЕРКИ № 2026-117 (xAI) Омская область, город Тара Итого: 1 234 567,89 руб. | `2026117`<br>`1234567` | <N> |  | page_page1_candidate_04_long_number.png |\n| 5 | match | long_number | Contract Мо 2026-117 dated 15.10.2026 | `2026117`<br>`15102026` | АКТ ПРОВЕРКИ № 2026-117 (xAI) Омская область, город Тара Итого: 1 234 567,89 руб. | `2026117`<br>`1234567` | <N> |  | page_page1_candidate_05_long_number.png |\n"
+     "text": "# Numeric Check: page.png page 1\n\n- provider: `xai`\n- model: `grok-4.3`\n- locator: `tesseract`\n- total_cost_usd_estimate: `None`\n\n| ID | Status | Kind | Locator text | Locator digits | Verified values | Verified digits | Seconds | Cost | Crop |\n| ---: | --- | --- | --- | --- | --- | --- | ---: | ---: | --- |\n| 1 | match | money | Итого: 1 234 567,89 руб. | `1234567` | АКТ ПРОВЕРКИ № 2026-117 (xAI) Омская область, город Тара Итого: 1 234 567,89 руб. | `2026117`<br>`1234567` | <N> |  | page_page1_candidate_01_money.png |\n| 2 | match | document_number | АКТ ПРОВЕРКИ № 2026-117 | `2026117` | АКТ ПРОВЕРКИ № 2026-117 (xAI) Омская область, город Тара Итого: 1 234 567,89 руб. | `2026117`<br>`1234567` | <N> |  | page_page1_candidate_02_document_number.png |\n| 3 | mismatch | long_number | 1 452 123,45 2312 456,78 | `1452123`<br>`452312456` | АКТ ПРОВЕРКИ № 2026-117 (xAI) Омская область, город Тара Итого: 1 234 567,89 руб. | `2026117`<br>`1234567` | <N> |  | page_page1_candidate_03_long_number.png |\n| 4 | mismatch | long_number | 2 452 130,10 2312 470,05 | `2452130`<br>`102312470` | АКТ ПРОВЕРКИ № 2026-117 (xAI) Омская область, город Тара Итого: 1 234 567,89 руб. | `2026117`<br>`1234567` | <N> |  | page_page1_candidate_04_long_number.png |\n| 5 | match | long_number | Contract Мо 2026-117 dated 15.10.2026 | `2026117`<br>`15102026` | АКТ ПРОВЕРКИ № 2026-117 (xAI) Омская область, город Тара Итого: 1 234 567,89 руб. | `2026117`<br>`1234567` | <N> |  | page_page1_candidate_05_long_number.png |\n"
     },
     "numeric_check/<TIME>_numeric_check_pass/page_page1_numeric_source.png": {
      "image": [

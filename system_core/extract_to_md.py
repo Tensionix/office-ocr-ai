@@ -1031,7 +1031,7 @@ def resolve_model(provider: str, model: str) -> str:
         if configured_model:
             return normalize_model_name(provider, configured_model)
     if provider == "openai":
-        return "gpt-5.4"
+        return "gpt-6.1-terra"
     if provider == "gemini":
         return DEFAULT_GEMINI_MODEL_CHAIN[0]
     raise RuntimeError(f"Unsupported provider for model resolution: {provider}")

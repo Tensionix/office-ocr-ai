@@ -435,18 +435,32 @@ def run_numeric_check(args: argparse.Namespace) -> dict[str, Any]:
             candidates.append(_full_page_candidate(numeric_page, source, page_index + 1, crops_dir))
 
     provider = str(args.provider or "xai").strip().lower()
-    if provider != "xai":
-        raise RuntimeError("numeric_check prototype currently supports provider=xai.")
-    key_file = _arg_path(root, getattr(args, "xai_api_key_file", ""), root / "config" / "api_key_xai.txt")
-    if not _read_text(key_file):
-        raise RuntimeError(f"xAI key is empty or missing: {key_file}")
+    if provider == "xai":
+        key_file = _arg_path(root, getattr(args, "xai_api_key_file", ""), root / "config" / "api_key_xai.txt")
+        if not _read_text(key_file):
+            raise RuntimeError(f"xAI key is empty or missing: {key_file}")
+    elif provider == "dev_manager":
+        from .engines.dev_manager import DevManagerVisionAdapter
+        adapter = DevManagerVisionAdapter()
+        settings = {"model": args.model, "port": args.dev_manager_port}
+    elif provider == "openai":
+        from .engines.vision_llm import OpenAIVisionAdapter
+        adapter = OpenAIVisionAdapter()
+        settings = {"model": args.model, "api_key_file": args.openai_api_key_file}
+    else:
+        raise ValueError("Unsupported numeric verifier")
 
     prompt = str(args.prompt or NUMERIC_PROMPT)
     checks: list[Verification] = []
     for candidate in candidates:
         start = time.perf_counter()
         candidate_prompt = _prompt_for_candidate(prompt, candidate, locator_hint=bool(args.locator_hint))
-        text, usage, cost = _verify_xai(Path(candidate.crop), str(args.model), key_file, candidate_prompt)
+        if provider == "xai":
+            text, usage, cost = _verify_xai(Path(candidate.crop), str(args.model), key_file, candidate_prompt)
+        else:
+            text = adapter.recognize(candidate.crop, {**settings, "prompt": candidate_prompt}).text
+            usage = adapter.last_usage
+            cost = usage.get("cost_usd_estimate")
         parsed = _parse_json_object(text)
         status, locator_digits, verified_digits = _comparison_status(candidate.text, parsed, text)
         checks.append(
@@ -475,7 +489,7 @@ def run_numeric_check(args: argparse.Namespace) -> dict[str, Any]:
         "numeric_source_image": str(out_dir / f"{source.stem}_page{page_index + 1}_numeric_source.png"),
         "candidates": [asdict(candidate) for candidate in candidates],
         "checks": [asdict(check) for check in checks],
-        "total_cost_usd_estimate": round(sum(float(check.cost_usd_estimate or 0.0) for check in checks), 8),
+        "total_cost_usd_estimate": None if any(c.cost_usd_estimate is None for c in checks) else round(sum(c.cost_usd_estimate for c in checks), 10),
     }
 
     json_path = out_dir / f"{source.stem}_page{page_index + 1}_numeric_check.json"
@@ -548,6 +562,8 @@ def main() -> None:
     parser.add_argument("--provider", default="xai")
     parser.add_argument("--model", default="grok-4.20-non-reasoning-latest")
     parser.add_argument("--locator", choices=("auto", "tesseract", "surya", "vision-page"), default="auto")
+    parser.add_argument("--dev-manager-port", type=int, default=8081)
+    parser.add_argument("--openai-api-key-file", default=str(Path("config/api_key_openai.txt")))
     parser.add_argument("--xai-api-key-file", default="")
     parser.add_argument("--tesseract-exe", default="")
     parser.add_argument("--tesseract-lang", default="rus+eng")

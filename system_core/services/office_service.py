@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 
+from system_core.providers.ocr_pricing import RATES, estimate
 from system_core.core.config import load_yaml_or_json
 from system_core.core.jobs import JobContext, run_process
 
@@ -31,7 +32,7 @@ COMMON_FONT_NAMES = (
 )
 
 DEFAULT_MODEL_OPTIONS = {
-    "openai": ("gpt-4.1", "gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano"),
+    "openai": (*RATES, "gpt-4.1", "gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano"),
     "gemini": (
         "gemini-3.5-flash",
         "gemini-3.1-flash-lite",
@@ -65,6 +66,14 @@ DEFAULT_MODEL_OPTIONS = {
 
 MODEL_OPTION_META: dict[str, dict[str, dict[str, str]]] = {
     "openai": {
+        "gpt-6.1-terra": {"label": "GPT-6.1 Terra", "label_ru": "GPT-6.1 Terra", "tone": "vision",
+                          "tooltip": "Default for scans. $1 in / $5 out per 1M tokens.", "tooltip_ru": "Для сканов. $1 вход / $5 выход за 1 млн токенов."},
+        "gpt-6-luna": {"label": "GPT-6 Luna", "label_ru": "GPT-6 Luna", "tone": "local",
+                       "tooltip": "Economy. $0.10 in / $0.50 out per 1M tokens.", "tooltip_ru": "Экономичный режим. $0,10 вход / $0,50 выход за 1 млн токенов."},
+        "gpt-6.2-sol": {"label": "GPT-6.2 Sol", "label_ru": "GPT-6.2 Sol", "tone": "warn",
+                        "tooltip": "Manual. $2 in / $10 out per 1M tokens.", "tooltip_ru": "Вручную. $2 вход / $10 выход за 1 млн токенов."},
+        "gpt-6.3-astra": {"label": "GPT-6.3 Astra", "label_ru": "GPT-6.3 Astra", "tone": "warn",
+                          "tooltip": "Manual. $8 in / $40 out per 1M tokens.", "tooltip_ru": "Вручную. $8 вход / $40 выход за 1 млн токенов."},
         "gpt-4.1": {
             "tone": "vision",
             "tooltip": "Project-proven balanced OCR/vision model.",
@@ -1145,7 +1154,7 @@ def _ocr_brick_sources(source: Path) -> list[Path]:
 
 
 def _ocr_brick_profile_overrides(profile: str, engine: str) -> dict[str, object]:
-    vision_engine = engine in {"xai", "gemini", "chatgpt"}
+    vision_engine = engine in {"xai", "gemini", "chatgpt", "dev_manager"}
     if profile == "raw":
         return {
             "enabled": False,
@@ -1217,7 +1226,7 @@ def _ocr_brick_overrides(context: JobContext, *, allow_sr: bool, engine: str) ->
 
 def _ocr_engine_params(context: JobContext, engine: str) -> dict[str, object]:
     def with_tesseract_2pass(params: dict[str, object]) -> dict[str, object]:
-        if engine not in {"yandex", "mistral", "xai", "gemini", "chatgpt"}:
+        if engine not in {"yandex", "mistral", "xai", "gemini", "chatgpt", "dev_manager"}:
             return params
         if not _bool_parameter(context, "ocr_tesseract_2pass", False):
             return params
@@ -1314,16 +1323,21 @@ def _ocr_engine_params(context: JobContext, engine: str) -> dict[str, object]:
             "use_stream": _bool_parameter(context, "gemini_use_stream", True),
             "service_tier": tier,
         })
+    if engine == "dev_manager":
+        from system_core.ocr_brick.engines.dev_manager import connect
+        config = connect(_int_parameter(context, "dev_manager_port", 8081))
+        context.log(f"[LOCAL VISION] {config['model']} on 127.0.0.1:{config['port']}")
+        return with_tesseract_2pass({**config, "prompt": _vision_ocr_prompt(context)})
     if engine == "chatgpt":
         key_selector = _parameter(context, "openai_api_key", "")
         key_file = _resolve_key_file(context.paths.root, "openai", key_selector)
         return with_tesseract_2pass({
-            "model": _provider_model_parameter(context, "openai", "openai_model", "gpt-4.1"),
+            "model": _provider_model_parameter(context, "openai", "openai_model", "gpt-6.1-terra"),
             "api_key_file": str(key_file),
             "prompt": _vision_ocr_prompt(context),
             "timeout_sec": 180,
             "max_retries": 3,
-            "reasoning_effort": "minimal",
+            "reasoning_effort": "medium" if _provider_model_parameter(context, "openai", "openai_model", "gpt-6.1-terra") in RATES else "minimal",
             "verbosity": "medium",
         })
     return {}
@@ -1470,10 +1484,11 @@ def ocr_brick_run(context: JobContext) -> dict[str, object]:
     from system_core.ocr_brick.pipeline_controller import JobRequest, PipelineController
     from system_core.ocr_brick.sr_client import SRClient
 
-    mirror = _prepare_mirror_context(context)
     engine = _parameter(context, "ocr_engine", "tesseract")
-    if engine not in {"tesseract", "surya", "yandex", "mistral", "xai", "gemini", "chatgpt"}:
+    if engine not in {"tesseract", "surya", "dev_manager", "yandex", "mistral", "xai", "gemini", "chatgpt"}:
         raise RuntimeError(f"Unsupported OCR engine: {engine}")
+    params = _ocr_engine_params(context, engine)
+    mirror = _prepare_mirror_context(context)
     if engine == "surya":
         _ensure_heavy_engine_ready(context, engine)
 
@@ -1494,7 +1509,6 @@ def ocr_brick_run(context: JobContext) -> dict[str, object]:
         context.log(f"[OCR BRICK] Preprocess profile=auto; using engine defaults for {engine}.")
     else:
         context.log(f"[OCR BRICK] Preprocess profile={preprocess_profile}; overrides={json.dumps(overrides, ensure_ascii=False, sort_keys=True)}")
-    params = _ocr_engine_params(context, engine)
     if bool(params.get("tesseract_2pass")):
         context.log(
             "[OCR BRICK] Tesseract 2-pass enabled: "
@@ -1528,7 +1542,7 @@ def ocr_brick_run(context: JobContext) -> dict[str, object]:
         output_formats = {"json"}
     if (
         "searchable_pdf" in output_formats
-        and engine in {"yandex", "mistral", "xai", "gemini", "chatgpt"}
+        and engine in {"yandex", "mistral", "xai", "gemini", "chatgpt", "dev_manager"}
         and not bool(params.get("tesseract_2pass"))
         and not (
             engine == "mistral"
@@ -1558,6 +1572,26 @@ def ocr_brick_run(context: JobContext) -> dict[str, object]:
         return {"exit_code": 0, "files": 0, "pages": 0, "engine": engine}
 
     pages_total = 0
+    metered = engine in {"chatgpt", "dev_manager"}
+    billed = 0.0
+    unknown = 0
+    ledger = context.report_dir / "vision_usage.jsonl"
+
+    def record(page, usage, cached):
+        nonlocal billed, unknown
+        cost = 0.0 if cached else usage.get("cost_usd_estimate")
+        if cost is None:
+            unknown += 1
+        else:
+            billed += cost
+        entry = {"source": str(source.relative_to(context.paths.input)), "page": page + 1,
+                 "model": params["model"], "local_cache": cached, "usage": usage,
+                 "estimated_usd": cost, "known_total_usd": round(billed, 10), "unpriced": unknown}
+        with ledger.open("a", encoding="utf-8") as file:
+            file.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        label = "not priced" if cost is None else f"USD {cost:.8f}"
+        context.log(f"[VISION] page {page+1} | {'local cache' if cached else params['model']} | {label} | known total USD {billed:.8f} | unpriced {unknown}")
+
     for index, source in enumerate(sources, start=1):
         if context.cancelled():
             raise RuntimeError("Operation cancelled by user.")
@@ -1570,6 +1604,7 @@ def ocr_brick_run(context: JobContext) -> dict[str, object]:
             engine_params=params,
             output=output_mode,
             asset_dir=str(package_dir / "pages"),
+            on_usage=record if metered else None,
         )
         results = controller.run_job(req, job_id=context.report_dir.name)
         pages_total += len(results)
@@ -1621,6 +1656,7 @@ def ocr_brick_run(context: JobContext) -> dict[str, object]:
         "exit_code": 0,
         "files": len(sources),
         "pages": pages_total,
+        **({"cost_usd_estimate": None if unknown else round(billed, 10), "usage_report": str(ledger)} if metered else {}),
         "engine": engine,
         "output": output_mode,
         "formats": sorted(output_formats),
@@ -1651,7 +1687,7 @@ def ocr_quality_benchmark(context: JobContext) -> dict[str, object]:
     local_engines = [
         engine
         for engine in _list_parameter(context, "benchmark_local_engines", ("tesseract", "surya"))
-        if engine in {"tesseract", "surya"}
+        if engine in {"tesseract", "surya", "dev_manager"}
     ]
     include_api = _bool_parameter(context, "benchmark_include_api", False)
     api_engines = []
@@ -1706,7 +1742,8 @@ def ocr_quality_benchmark(context: JobContext) -> dict[str, object]:
         gemini_model=_provider_model_parameter(context, "gemini", "gemini_model", "gemini-3.5-flash"),
         gemini_use_stream=_bool_parameter(context, "gemini_use_stream", True),
         gemini_service_tier=_gemini_service_tier_parameter(context),
-        openai_model=_provider_model_parameter(context, "openai", "openai_model", "gpt-4.1"),
+        dev_manager_port=_int_parameter(context, "dev_manager_port", 8081),
+        openai_model=_provider_model_parameter(context, "openai", "openai_model", "gpt-6.1-terra"),
         xai_api_key_file=str(_resolve_key_file(context.paths.root, "xai", _parameter(context, "xai_api_key", ""))),
         mistral_api_key_file=str(_resolve_key_file(context.paths.root, "mistral", _parameter(context, "mistral_api_key", ""))),
         gemini_api_key_file=str(_resolve_key_file(context.paths.root, "gemini", _parameter(context, "gemini_api_key", ""))),
@@ -2119,8 +2156,20 @@ def numeric_check_pass(context: JobContext) -> dict[str, object]:
 
     source = _numeric_check_source(context)
     out_dir = context.paths.workspace / "numeric_check" / context.report_dir.name
-    model = _parameter(context, "xai_model", "grok-4.3")
-    key_file = _resolve_key_file(context.paths.root, "xai", _parameter(context, "xai_api_key", ""))
+    provider = _parameter(context, "numeric_provider", "xai")
+    port = _int_parameter(context, "dev_manager_port", 8081)
+    if provider == "dev_manager":
+        from system_core.ocr_brick.engines.dev_manager import connect
+        model = connect(port)["model"]
+        key_file = ""
+    elif provider == "openai":
+        model = _provider_model_parameter(context, "openai", "openai_model", "gpt-6.1-terra")
+        key_file = _resolve_key_file(context.paths.root, provider, _parameter(context, "openai_api_key", ""))
+    elif provider == "xai":
+        model = _parameter(context, "xai_model", "grok-4.3")
+        key_file = _resolve_key_file(context.paths.root, provider, _parameter(context, "xai_api_key", ""))
+    else:
+        raise ValueError("Invalid verifier")
 
     context.log(f"[NUMERIC CHECK] source={source}")
     context.log(f"[NUMERIC CHECK] page={_int_parameter(context, 'numeric_page', 1)}")
@@ -2134,7 +2183,9 @@ def numeric_check_pass(context: JobContext) -> dict[str, object]:
         out=str(out_dir),
         page=_int_parameter(context, "numeric_page", 1),
         dpi=_int_parameter(context, "numeric_dpi", 300),
-        provider="xai",
+        provider=provider,
+        dev_manager_port=port,
+        openai_api_key_file=str(key_file) if provider == "openai" else "",
         model=model,
         locator=_parameter(context, "numeric_locator", "auto"),
         xai_api_key_file=str(key_file),
@@ -2167,7 +2218,10 @@ def numeric_check_pass(context: JobContext) -> dict[str, object]:
     if report.get("locator_error"):
         context.log(f"[NUMERIC CHECK] locator note={report.get('locator_error')}")
     context.log(f"[NUMERIC CHECK] statuses={status_counts}")
-    context.log(f"[NUMERIC CHECK] cost estimate=${float(report.get('total_cost_usd_estimate') or 0.0):.8f}")
+    if report.get("total_cost_usd_estimate") is None:
+        context.log("[NUMERIC CHECK] cost unavailable")
+    else:
+        context.log(f"[NUMERIC CHECK] cost estimate=${float(report.get('total_cost_usd_estimate') or 0.0):.8f}")
     return {
         "exit_code": 0,
         "source": str(source),
@@ -2943,3 +2997,42 @@ def cleanup_document_model_artifacts(context: JobContext) -> dict[str, object]:
         results[label] = _clean_document_model_folder(context, folder, label)
         context.progress(index / len(roots))
     return results
+
+def openai_cost_preview(context: JobContext) -> dict[str, object]:
+    """Read page counts only. No mirroring, API client or credentials."""
+    source = _gui_path_settings(context)[0]
+    files = _ocr_brick_sources(source)
+    if not files:
+        raise ValueError("Select a folder containing PDF files or images.")
+    pages = 0
+    for path in files:
+        if context.cancelled():
+            raise RuntimeError("Operation cancelled by user.")
+        if path.suffix.lower() == ".pdf":
+            import fitz
+            with fitz.open(path) as pdf:
+                if pdf.needs_pass:
+                    raise ValueError(f"Encrypted PDF: {path.name}")
+                pages += len(pdf)
+        else:
+            pages += 1
+    inp = _int_parameter(context, "cost_input_tokens", 5000)
+    out = _int_parameter(context, "cost_output_tokens", 3000)
+    if not (1 <= inp <= 272000 and 1 <= out <= 12000):
+        raise ValueError("Expected 1..272000 input and 1..12000 output tokens per page.")
+    context.log(f"[OFFLINE ESTIMATE] {pages} pages | {inp} in + {out} out per page | 30 min cache write | no API calls")
+    rates = {}
+    for model in RATES:
+        one = estimate(model, inp, out)
+        rates[model] = round(one * pages, 10)
+        context.log(f"{model} | USD {one:.6f}/page | USD {rates[model]:.6f} total")
+    context.progress(1.0)
+    return {"pages": pages, "input_per_page": inp, "output_per_page": out, "estimated_usd": rates}
+
+
+def dev_manager_probe(context: JobContext) -> dict[str, object]:
+    from system_core.ocr_brick.engines.dev_manager import connect
+    info = connect(_int_parameter(context, "dev_manager_port", 8081))
+    context.log(f"[LOCAL AI] Connected to 127.0.0.1:{info['port']} | {info['model']} | no document sent")
+    context.progress(1.0)
+    return info

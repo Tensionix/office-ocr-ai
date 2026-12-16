@@ -20,6 +20,8 @@ Recognising scans and converting office documents: from paper to an editable
 document, a spreadsheet, a searchable PDF, and everything else — from a single
 recognition pass.
 
+Use local Vision through Audion Dev Manager or OpenAI with GPT-6.1 Terra by default. OCR Check → Cost estimates charges before sending documents.
+
 ## Why It Exists
 
 Recognition costs money and time. The usual workflow ignores that: you run a

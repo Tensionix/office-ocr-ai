@@ -84,6 +84,14 @@ sections:
             about: "Heavy local OCR with the layout of the page; needs its runtime and the layout service."
             about_ru: "Тяжёлый локальный OCR с раскладкой страницы; нужны его среда и служба раскладки."
             values: {ocr_engine: surya}
+          - id: dev_manager
+            title: "DEV MANAGER"
+            title_ru: "DEV MANAGER"
+            icon: cpu
+            tone: local
+            about: "Start a Vision model in Dev Manager. Only the local server receives scans."
+            about_ru: "Запустите Vision в Dev Manager. Сканы получает только локальный сервер."
+            values: {ocr_engine: dev_manager}
         cards:
           - {op: ocr_local_run, icon: scan-text, tone: run, run_label: "RUN OCR", run_label_ru: "ЗАПУСТИТЬ OCR"}
 
@@ -101,6 +109,8 @@ sections:
         about: "OCR and vision models of five providers; the page and the key go to the provider."
         about_ru: "OCR- и vision-модели пяти поставщиков; страница и ключ уходят поставщику."
         choices:
+          - {id: chatgpt, title: "OPENAI", title_ru: "OPENAI", icon: openai, tone: vision, values: {ocr_engine: chatgpt},
+             about: "OpenAI vision: reads the page as an image.", about_ru: "OpenAI vision: читает страницу как картинку."}
           - {id: yandex, title: "YANDEX", title_ru: "YANDEX", icon: yandex, tone: yandex, values: {ocr_engine: yandex},
              about: "Yandex Vision OCR: page, tables, handwriting, documents.", about_ru: "Yandex Vision OCR: страница, таблицы, рукопись, документы."}
           - {id: mistral, title: "MISTRAL", title_ru: "MISTRAL", icon: mistral, tone: vision, values: {ocr_engine: mistral},
@@ -109,8 +119,6 @@ sections:
              about: "xAI Grok vision: reads the page as an image.", about_ru: "xAI Grok vision: читает страницу как картинку."}
           - {id: gemini, title: "GEMINI", title_ru: "GEMINI", icon: gemini, tone: vision, values: {ocr_engine: gemini},
              about: "Google Gemini vision: reads the page as an image.", about_ru: "Google Gemini vision: читает страницу как картинку."}
-          - {id: chatgpt, title: "CHATGPT", title_ru: "CHATGPT", icon: openai, tone: vision, values: {ocr_engine: chatgpt},
-             about: "OpenAI vision: reads the page as an image.", about_ru: "OpenAI vision: читает страницу как картинку."}
         cards:
           - {op: ocr_api_run, icon: cloud, tone: run, run_label: "RUN OCR", run_label_ru: "ЗАПУСТИТЬ OCR"}
 
@@ -137,6 +145,22 @@ sections:
         about_ru: "Числовые и правовые строки одной страницы: перечитать vision-моделью и сверить."
         cards:
           - {op: numeric_check_pass, icon: binary, tone: run}
+      - id: cost
+        title: "Cost"
+        title_ru: "Стоимость"
+        icon: binary
+        about: "OpenAI cost estimate without an API call."
+        about_ru: "Оценка стоимости OpenAI без обращений к API."
+        cards:
+          - {op: openai_cost_preview, icon: binary, tone: run}
+      - id: local_server
+        title: "Dev Manager"
+        title_ru: "Dev Manager"
+        icon: cpu
+        about: "Check the local model on the chosen port."
+        about_ru: "Проверить локальную модель на выбранном порту."
+        cards:
+          - {op: dev_manager_probe, icon: cpu, tone: run}
 
   - id: tables
     title: "TABLES"
